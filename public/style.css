@@ -1,0 +1,289 @@
+/* ── Variables ──────────────────────────────────────────────────────────── */
+:root {
+  --bg: #0f0f0f;
+  --surface: #181818;
+  --surface2: #222;
+  --border: #2a2a2a;
+  --text: #e5e5e5;
+  --text-dim: #777;
+  --text-muted: #555;
+  --accent: #4a9eff;
+  --accent-dim: #1e4a7f;
+  --read-opacity: 0.3;
+
+  /* Category accent colours */
+  --cat-il-sec: #e74c3c;
+  --cat-il-pol: #3498db;
+  --cat-il-eco: #2ecc71;
+  --cat-gl-sec: #9b59b6;
+  --cat-gl-eco: #e67e22;
+
+  --radius: 6px;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── Reset ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 16px env(safe-area-inset-bottom);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0 14px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+header h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+
+#last-visit-label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+#refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#refresh-btn:hover { background: var(--border); color: var(--text); }
+#refresh-btn:active { transform: scale(0.97); }
+#refresh-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+#refresh-btn.spinning #refresh-icon {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(-360deg); } }
+
+/* ── State messages ─────────────────────────────────────────────────────── */
+.state-msg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 60px 20px;
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.state-msg.error { color: #c0392b; }
+.hidden { display: none !important; }
+
+/* Loading spinner */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ── Stats bar ──────────────────────────────────────────────────────────── */
+.stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0 4px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.mark-all-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.mark-all-btn:hover { color: var(--text-dim); border-color: var(--accent-dim); }
+
+/* ── Category section ───────────────────────────────────────────────────── */
+.category-section {
+  margin-top: 26px;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.category-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cat-israel-security   .category-dot { background: var(--cat-il-sec); }
+.cat-israel-politics   .category-dot { background: var(--cat-il-pol); }
+.cat-israel-economy    .category-dot { background: var(--cat-il-eco); }
+.cat-global-security   .category-dot { background: var(--cat-gl-sec); }
+.cat-global-economy    .category-dot { background: var(--cat-gl-eco); }
+
+.category-label {
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--text-muted);
+}
+
+/* ── Article card ───────────────────────────────────────────────────────── */
+.article {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 4px 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  transition: opacity 0.25s;
+  align-items: start;
+}
+
+.article.read {
+  opacity: var(--read-opacity);
+}
+
+/* ── Summary (primary content) ────────────────────────────────────────── */
+.article-summary {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text);
+  word-break: break-word;
+  cursor: default;
+}
+
+/* Hebrew text flows right-to-left automatically via dir="auto" */
+.article-summary[dir="auto"] {
+  font-feature-settings: "kern" 1;
+}
+
+.article.read .article-summary { color: var(--text-muted); }
+
+/* ── Mark-read button ─────────────────────────────────────────────────── */
+.mark-read-btn {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 5px 10px;
+  border-radius: 14px;
+  font-size: 0.68rem;
+  font-family: var(--font);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s, opacity 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+
+.mark-read-btn:hover { border-color: var(--accent-dim); color: var(--accent); }
+.article.read .mark-read-btn { border-color: transparent; color: var(--text-muted); opacity: 0.5; }
+
+/* ── Article meta row ─────────────────────────────────────────────────── */
+.article-meta {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* Source name is the link to the full article */
+.meta-source-link {
+  font-weight: 600;
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.meta-source-link:hover { color: var(--accent); }
+
+.meta-extra-sources {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.meta-sep { color: var(--text-muted); opacity: 0.5; }
+
+/* "AI ✦" badge — subtle indicator that the text was generated */
+.meta-ai-badge {
+  color: #7a6a9a;
+  font-size: 0.63rem;
+  cursor: default;
+}
+
+/* ── Empty state ────────────────────────────────────────────────────────── */
+.empty-state {
+  padding: 60px 20px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  body { padding: 0 14px env(safe-area-inset-bottom); }
+  header h1 { font-size: 1.2rem; }
+  .article-headline { font-size: 0.88rem; }
+  #refresh-btn { padding: 6px 11px; font-size: 0.78rem; }
+}
